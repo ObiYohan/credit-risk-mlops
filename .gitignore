@@ -27,3 +27,5 @@ logs/
 
 #Dev
 start.sh
+# Secrets
+newrelic.ini

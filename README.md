@@ -39,7 +39,7 @@ Le modèle prédit une classification binaire :
 - Modèle XGBoost avec scale_pos_weight pour gérer le déséquilibre
 - Monitoring du drift avec Evidently pour détecter les changements de distribution
 
-## 🎯 Objetif du projet
+## 🎯 Objectif du projet
 
 Préparer la mise en production du modèle développé précédemment :
 - Architecture Git
@@ -96,17 +96,17 @@ docker run --rm --name credit-risk-container -p 8000:8000 -p 7860:7860 credit-ri
 ### Option 2: Sans Docker
 
 ```bash
-# Installer les dépendances
-pip install -r requirements.txt
+# Installer les dépendances (nécessite uv : https://docs.astral.sh/uv/)
+uv sync
 
 # Lancer l'API FastAPI
-uvicorn api.api:app --host 0.0.0.0 --port 8000
+uv run uvicorn api.api:app --host 0.0.0.0 --port 8000
 
 # Lancer l'interface Gradio (dans un autre terminal)
-python gradio_app/app.py
+uv run python gradio_app/app.py
 ```
 
-### Version hébergé
+### Version hébergée
 
 - Application : https://huggingface.co/spaces/0biyohan/Projet_8
 - Stockage : https://huggingface.co/buckets/0biyohan/Projet_8-storage
@@ -120,17 +120,19 @@ python gradio_app/app.py
 
 ## 📊 Monitoring et Drift Detection
 
+> ℹ️ Les données ne sont pas versionnées. Les scripts de drift attendent le dataset [Home Credit Default Risk](https://www.kaggle.com/c/home-credit-default-risk/data) (Kaggle) dans `data/init/application_train.csv`.
+
 ### Génération de Scénarios de Drift
 
 ```bash
 # Créer des données avec drift simulé
-python src/generate_drift_data.py
+uv run python src/generate_drift_data.py
 ```
 ### Analyse du Drift
 
 ```bash
 # Analyser un scénario spécifique
-python src/predict_and_analyze_drift.py data/drift_scenarios/scenario_3_economic_crisis.csv
+uv run python src/predict_and_analyze_drift.py data/drift_scenarios/scenario_3_economic_crisis.csv
 ```
 
 ## Interprétation des Résultats
@@ -151,9 +153,8 @@ Le système détecte automatiquement le drift lors des prédictions:
 ## 🧪 Tests
 
 ```bash
-bash
 # Lancer les tests avec couverture
-pytest tests/ --cov=api --cov-report=html --cov-report=term-missing
+uv run pytest tests/ --cov=api --cov-report=html --cov-report=term-missing
 ```
 
 ## 📈 MLflow Tracking
